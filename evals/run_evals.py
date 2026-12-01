@@ -148,7 +148,33 @@ def main() -> int:
     cli_proc = subprocess.run([sys.executable, str(SCRIPTS / "axomai_cli.py"), "--help"], capture_output=True, text=True, check=False)
     assert cli_proc.returncode == 0, "axomai_cli.py --help failed"
 
-    print("ALL 14 EVAL SUITES PASSED!")
+    # 15. auto_fix.py patches a temp copy of broken-spa.html
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_html = Path(tmp) / "spa.html"
+        tmp_html.write_text((FIXTURES / "broken-spa.html").read_text(encoding="utf-8"), encoding="utf-8")
+        fix = run_json(
+            "auto_fix.py",
+            [str(tmp_html), "--viewport", "--description", "Test description", "--canonical", "https://example.com/", "--apply"],
+        )
+        assert fix["mode"] == "applied" and len(fix["changes"]) == 3, "Expected 3 applied fixes"
+        patched_text = tmp_html.read_text(encoding="utf-8")
+        assert "Test description" in patched_text and "https://example.com/" in patched_text
+
+    # 16. index_ping.py --dry-run
+    ping = run_json(
+        "index_ping.py",
+        ["--host", "example.com", "--key", "testkey123", "--urls", "https://example.com/", "--dry-run"],
+    )
+    assert ping["mode"] == "dry_run" and ping["payload"]["host"] == "example.com"
+
+    # 17. notify.py --dry-run
+    note = run_json(
+        "notify.py",
+        ["--title", "Test Alert", "--message", "Score 95/100", "--dry-run"],
+    )
+    assert note["mode"] == "dry_run" and "Test Alert" in note["payload"]["text"]
+
+    print("ALL 17 EVAL SUITES PASSED!")
     return 0
 
 

@@ -79,6 +79,11 @@ Never guess metadata, headings, or bot rules when you can measure them.
       `python scripts/schema_validator.py <URL_OR_HTML_OR_JSON>`
   15. Content decay (stale years, missing dates) & outbound link-rot check:
       `python scripts/decay_monitor.py <URL_OR_FILE> --check-links`
+  16. Safe HTML metadata & JSON-LD auto-patcher (`--dry-run` or `--apply`):
+      `python scripts/auto_fix.py <HTML_FILE> --viewport --description "..." --canonical "..."`
+  17. Instant indexing via IndexNow & team alerts via Slack/Discord webhook:
+      `python scripts/index_ping.py --host <HOST> --key <KEY> --urls <URL>`
+      `python scripts/notify.py --title "<TITLE>" --message "<MSG>"`
 
 - **For Local Codebase (Mode A):**
   Search for layout/head metadata, `robots.txt`, `sitemap`, `llms.txt`, and

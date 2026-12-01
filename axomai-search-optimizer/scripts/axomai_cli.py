@@ -24,6 +24,9 @@ COMMANDS = {
     "clusters": "topic_cluster.py",
     "sxo": "visual_sxo.py",
     "report": "generate_html_report.py",
+    "fix": "auto_fix.py",
+    "ping": "index_ping.py",
+    "notify": "notify.py",
 }
 
 

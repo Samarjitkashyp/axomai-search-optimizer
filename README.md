@@ -125,6 +125,9 @@ All scripts require **Python 3.10+** and use **only the Python standard library*
 | `generate_html_report.py` | Generates a self-contained interactive HTML audit dashboard (`axomai-report.html`) | `python axomai-search-optimizer/scripts/generate_html_report.py --target https://example.com --seo 90 --aeo 80 --geo 75 --aio 85 --sxo 80` |
 | `schema_validator.py` | Validates Schema.org required & recommended Rich-Result properties (`Article`, `FAQPage`, `Product`, `@graph`) | `python axomai-search-optimizer/scripts/schema_validator.py https://example.com` |
 | `decay_monitor.py` | Detects stale years, missing `dateModified`, and broken outbound citations (`--check-links`) | `python axomai-search-optimizer/scripts/decay_monitor.py https://example.com --check-links` |
+| `auto_fix.py` | Safely patches HTML files with missing viewport, meta description, canonical, and JSON-LD (`--apply`) | `python axomai-search-optimizer/scripts/auto_fix.py ./dist/index.html --viewport --apply` |
+| `index_ping.py` | Submits new/updated URLs to **IndexNow** for rapid search & AI index discovery | `python axomai-search-optimizer/scripts/index_ping.py --host example.com --key <KEY> --urls https://example.com/` |
+| `notify.py` | Sends audit/regression alerts to **Slack**, **Discord**, or custom JSON webhooks | `python axomai-search-optimizer/scripts/notify.py --title "SEO Alert" --message "Score 92/100"` |
 
 ### Standalone CLI (`pip install`)
 
@@ -203,6 +206,8 @@ Once installed, trigger the skill naturally in your AI agent:
 │   └── fixtures/
 ├── .github/workflows/
 │   └── weekly-seo-geo-audit.yml               # Weekly evals & optional llms.txt Auto-PR
+├── docs/
+│   └── index.html                             # Sample interactive audit dashboard (GitHub Pages ready)
 └── axomai-search-optimizer/
     ├── SKILL.md                               # Main skill entrypoint & workflow router
     ├── .claude-plugin/plugin.json             # Plugin manifest for bundle installation
@@ -210,7 +215,7 @@ Once installed, trigger the skill naturally in your AI agent:
     │   ├── axomai_mcp.py
     │   └── mcp_config.json
     ├── rules/search-ai-standards.md           # Optional auto-applied search/AI rule
-    ├── scripts/                               # 19 zero-dependency Python audit, CLI & build scripts
+    ├── scripts/                               # 22 zero-dependency Python audit, CLI & build scripts
     │   ├── axomai_cli.py
     │   ├── fetch_and_parse.py
     │   ├── check_ai_bots.py
@@ -229,7 +234,10 @@ Once installed, trigger the skill naturally in your AI agent:
     │   ├── report_history.py
     │   ├── generate_html_report.py
     │   ├── schema_validator.py
-    │   └── decay_monitor.py
+    │   ├── decay_monitor.py
+    │   ├── auto_fix.py
+    │   ├── index_ping.py
+    │   └── notify.py
     ├── references/                            # Modular playbooks (loaded on demand)
     │   ├── 01-seo-technical-onpage.md
     │   ├── 02-aeo-answer-blocks.md
