@@ -139,6 +139,13 @@ axomai-seo audit https://example.com
 axomai-seo schema https://example.com
 ```
 
+### IndexNow Setup (`index_ping.py`)
+
+Before pinging `api.indexnow.org`, host a plain-text verification file at your site root:
+1. Generate a random key (e.g., `a1b2c3d4e5f67890`).
+2. Host `https://example.com/a1b2c3d4e5f67890.txt` containing only `a1b2c3d4e5f67890`.
+3. Test with `--dry-run` first, then run without it to notify Bing, DuckDuckGo, Yandex, and ChatGPT Search ecosystems.
+
 ---
 
 ## MCP Server Mode (Optional)
