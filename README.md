@@ -1,5 +1,3 @@
-<div align="center">
-
 # AxomAI Search Optimizer
 
 **An open-source, 5-pillar AI Agent Skill for Search & AI Discovery**  
@@ -12,8 +10,6 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Audit%20Dashboard-0EA5E9?logo=githubpages&logoColor=white)](https://samarjitkashyp.github.io/axomai-search-optimizer/)
 
 *Audit, score, and optimize websites, codebases, and content drafts for Google Search, Featured Snippets, ChatGPT Search, Perplexity, Google AI Overviews, and Claude.*
-
-</div>
 
 ---
 
