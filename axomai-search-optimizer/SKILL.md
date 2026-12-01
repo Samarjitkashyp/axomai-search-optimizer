@@ -56,7 +56,15 @@ Never guess metadata, headings, or bot rules when you can measure them.
      `python scripts/crawl_site.py <BASE_URL> --max-pages 30`
   4. Core Web Vitals (`LCP`, `CLS`, `TBT`) & Lighthouse scores (optional `PSI_API_KEY`):
      `python scripts/pagespeed_check.py <URL> --strategy mobile`
-  5. Content readability, AEO answer blocks, GEO stats & fluff check:
+  5. Raw HTML vs. JS-Rendered DOM diff (checks AI-crawler invisibility %):
+     `python scripts/render_diff.py <URL>`
+  6. Competitor SERP/AEO/GEO gap comparison:
+     `python scripts/competitor_gap.py --target <URL> --competitors <C1> <C2>`
+  7. Live AI citation & share-of-voice probe (Perplexity/Gemini/OpenAI keys or dry-run):
+     `python scripts/geo_probe.py --domain <DOMAIN> --prompts "<PROMPT_1>" "<PROMPT_2>"`
+  8. `hreflang` / `x-default` & pSEO duplicate boilerplate audit:
+     `python scripts/pseo_hreflang_audit.py <URL_OR_DIR>`
+  9. Content readability, AEO answer blocks, GEO stats & fluff check:
      `python scripts/content_scorer.py <FILE>`
 
 - **For Local Codebase (Mode A):**
@@ -85,6 +93,8 @@ Read the relevant playbooks from `./references/` based on the user's goal:
 - **Frameworks (When editing Next.js or Astro codebases):**
   - [nextjs-app-router.md](./references/frameworks/nextjs-app-router.md)
   - [astro-static.md](./references/frameworks/astro-static.md)
+- **GSC & GA4 Telemetry (When prioritizing by Search Console / Analytics):**
+  - [gsc-ga4-telemetry.md](./references/gsc-ga4-telemetry.md)
 
 Use ready-made templates from `./resources/` when generating deliverables:
 - [llms-txt-template.md](./resources/llms-txt-template.md)

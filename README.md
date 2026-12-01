@@ -41,7 +41,21 @@ Modern organic discovery is no longer just blue links. **AxomAI Search Optimizer
 
 ## Quick Start (Installation)
 
-### Option 1: Project-Level Install (Recommended for Teams)
+### One-Line Install (Fastest)
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/Samarjitkashyp/axomai-search-optimizer/main/install.ps1 | iex
+```
+*(Add `-Global` after downloading to install into `~/.gemini/config/skills/`)*
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Samarjitkashyp/axomai-search-optimizer/main/install.sh | sh
+```
+*(Pass `--global` to install into `~/.gemini/config/skills/`)*
+
+### Manual Project-Level Install
 
 Clone the repository and copy `axomai-search-optimizer` into your project's `.agents/skills/` directory so every contributor and AI agent in the repo gets it automatically.
 
@@ -100,6 +114,10 @@ All scripts require **Python 3.10+** and use **only the Python standard library*
 | `content_scorer.py` | Scores `.md`, `.txt`, or `.html` for readability, question headings, 40–60w answer blocks, tables, stats, and AI fluff | `python axomai-search-optimizer/scripts/content_scorer.py path/to/article.md` |
 | `generate_llms_full.py` | Compiles local `.md`/`.mdx`/`.txt` documentation into `/llms.txt` and `/llms-full.txt` | `python axomai-search-optimizer/scripts/generate_llms_full.py ./docs --base-url https://example.com` |
 | `ci_gate.py` | Fails CI builds on `noindex`, missing/multiple `<h1>`, `>65` char `<title>`, invalid `JSON-LD`, or CSR-only shells | `python axomai-search-optimizer/scripts/ci_gate.py ./dist` |
+| `competitor_gap.py` | Compares your page vs. 1–5 competitors for word depth, tables, question headings, and missing schema types | `python axomai-search-optimizer/scripts/competitor_gap.py --target https://example.com --competitors https://comp1.com` |
+| `geo_probe.py` | Probes Perplexity, Gemini Search, & OpenAI Search for live brand citations & share-of-voice (supports dry-run) | `python axomai-search-optimizer/scripts/geo_probe.py --domain example.com --prompts "best analytics tool"` |
+| `render_diff.py` | Compares Raw HTTP HTML vs. JS-Rendered DOM (Playwright/Chrome/Edge) to measure AI-crawler invisibility % | `python axomai-search-optimizer/scripts/render_diff.py https://example.com` |
+| `pseo_hreflang_audit.py` | Validates `hreflang` / `x-default` tags and detects pSEO duplicate boilerplate (>75% similarity) | `python axomai-search-optimizer/scripts/pseo_hreflang_audit.py ./dist` |
 
 ---
 
@@ -143,22 +161,34 @@ Once installed, trigger the skill naturally in your AI agent:
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── install.ps1                                # Windows PowerShell one-line installer
+├── install.sh                                 # macOS/Linux one-line installer
+├── evals/                                     # Automated benchmark & regression suite
+│   ├── run_evals.py
+│   └── fixtures/
 └── axomai-search-optimizer/
     ├── SKILL.md                               # Main skill entrypoint & workflow router
-    ├── scripts/                               # 7 zero-dependency Python audit & build scripts
+    ├── .claude-plugin/plugin.json             # Plugin manifest for bundle installation
+    ├── rules/search-ai-standards.md           # Optional auto-applied search/AI rule
+    ├── scripts/                               # 11 zero-dependency Python audit & build scripts
     │   ├── fetch_and_parse.py
     │   ├── check_ai_bots.py
     │   ├── crawl_site.py
     │   ├── pagespeed_check.py
     │   ├── content_scorer.py
     │   ├── generate_llms_full.py
-    │   └── ci_gate.py
+    │   ├── ci_gate.py
+    │   ├── competitor_gap.py
+    │   ├── geo_probe.py
+    │   ├── render_diff.py
+    │   └── pseo_hreflang_audit.py
     ├── references/                            # Modular playbooks (loaded on demand)
     │   ├── 01-seo-technical-onpage.md
     │   ├── 02-aeo-answer-blocks.md
     │   ├── 03-geo-llm-citations.md
     │   ├── 04-aio-crawlers-eeat.md
     │   ├── 05-sxo-ux-conversion.md
+    │   ├── gsc-ga4-telemetry.md
     │   └── frameworks/
     │       ├── nextjs-app-router.md
     │       └── astro-static.md
@@ -168,6 +198,16 @@ Once installed, trigger the skill naturally in your AI agent:
     │   └── audit-report-template.md
     └── examples/
         └── sample-geo-rewrite.md
+```
+
+---
+
+## Automated Eval Suite
+
+Verify all core audit, scoring, competitor gap, pSEO, and CI gate scripts against local fixtures:
+
+```bash
+python evals/run_evals.py
 ```
 
 ---

@@ -1,0 +1,11 @@
+{
+  "name": "axomai-search-optimizer",
+  "version": "3.0.0",
+  "description": "5-pillar Search & AI Optimization skill (SEO, AEO, GEO, AIO, SXO) with zero-dependency audit scripts, competitor gap analyzer, live AI citation probe, and CI/CD gate.",
+  "author": {
+    "name": "Samarjit Kashyap (AxomAI)",
+    "url": "https://github.com/Samarjitkashyp/axomai-search-optimizer"
+  },
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "geo", "aio", "sxo", "llms-txt", "json-ld", "ai-search"]
+}
