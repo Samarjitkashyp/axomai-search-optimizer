@@ -183,6 +183,14 @@ jobs:
           python-version: "3.12"
       # Replace ./dist with your built HTML output directory
       - run: python .agents/skills/axomai-search-optimizer/scripts/ci_gate.py ./dist
+      - name: Notify Slack/Discord on SEO Regression
+        if: failure()
+        env:
+          AXOMAI_WEBHOOK_URL: ${{ secrets.AXOMAI_WEBHOOK_URL }}
+        run: |
+          python .agents/skills/axomai-search-optimizer/scripts/notify.py \
+            --title "SEO/AI Gate Failed" \
+            --message "Critical regression detected on PR #${{ github.event.pull_request.number }}"
 ```
 
 ---
