@@ -9,6 +9,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib)-success)](#deterministic-audit-scripts)
 [![Agent Standard](https://img.shields.io/badge/Agent%20Skill-SKILL.md%20Standard-8A2BE2)](./axomai-search-optimizer/SKILL.md)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Audit%20Dashboard-0EA5E9?logo=githubpages&logoColor=white)](https://samarjitkashyp.github.io/axomai-search-optimizer/)
 
 *Audit, score, and optimize websites, codebases, and content drafts for Google Search, Featured Snippets, ChatGPT Search, Perplexity, Google AI Overviews, and Claude.*
 
