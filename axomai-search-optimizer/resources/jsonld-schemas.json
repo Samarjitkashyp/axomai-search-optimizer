@@ -1,0 +1,97 @@
+{
+  "connectedGraph": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "Example Brand",
+        "url": "https://example.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://example.com/logo.png"
+        },
+        "sameAs": [
+          "https://github.com/example",
+          "https://www.linkedin.com/company/example"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com",
+        "name": "Example Brand",
+        "publisher": {
+          "@id": "https://example.com/#organization"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://example.com/#author",
+        "name": "Author Name",
+        "url": "https://example.com/authors/author-name",
+        "worksFor": {
+          "@id": "https://example.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/guide/#webpage",
+        "url": "https://example.com/guide",
+        "name": "Page Title",
+        "isPartOf": {
+          "@id": "https://example.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/guide/#article"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://example.com/guide/#article",
+        "headline": "Article Headline (<= 110 chars)",
+        "description": "Concise summary matching meta description.",
+        "datePublished": "2026-01-01T00:00:00Z",
+        "dateModified": "2026-01-15T00:00:00Z",
+        "author": {
+          "@id": "https://example.com/#author"
+        },
+        "publisher": {
+          "@id": "https://example.com/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://example.com/guide/#webpage"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://example.com/guide/#faq",
+        "isPartOf": {
+          "@id": "https://example.com/guide/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Exact visible question on the page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Direct 40-60 word answer matching the visible text on the page."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "softwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Example App",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

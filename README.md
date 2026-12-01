@@ -1,0 +1,186 @@
+<div align="center">
+
+# AxomAI Search Optimizer
+
+**An open-source, 5-pillar AI Agent Skill for Search & AI Discovery**  
+**SEO · AEO · GEO · AIO · SXO**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib)-success)](#deterministic-audit-scripts)
+[![Agent Standard](https://img.shields.io/badge/Agent%20Skill-SKILL.md%20Standard-8A2BE2)](./axomai-search-optimizer/SKILL.md)
+
+*Audit, score, and optimize websites, codebases, and content drafts for Google Search, Featured Snippets, ChatGPT Search, Perplexity, Google AI Overviews, and Claude.*
+
+</div>
+
+---
+
+## Overview
+
+Modern organic discovery is no longer just blue links. **AxomAI Search Optimizer** equips AI coding agents (Antigravity, Claude Code, Cursor, Codex, and compatible `.agents/skills` runners) with a structured, deterministic workflow across **five complementary disciplines**:
+
+| Pillar | Full Name | Target Surfaces | What the Skill Audits & Generates |
+| :--- | :--- | :--- | :--- |
+| **SEO** | Search Engine Optimization | Google, Bing | Technical crawlability, canonicals, `sitemap.xml`, metadata, heading hierarchy, internal links, connected `@graph` `JSON-LD` |
+| **AEO** | Answer Engine Optimization | Featured Snippets, PAA, Voice | 40–60 word direct answer blocks, question-mapped headings, numbered/table snippets, `FAQPage` & `HowTo` schema |
+| **GEO** | Generative Engine Optimization | ChatGPT Search, Perplexity, AI Overviews, Claude | Entity clarity, verifiable stats/citations, comparison matrices, original information gain, quotable takeaways |
+| **AIO** | AI Optimization | AI Crawlers & RAG Agents | `robots.txt` policies (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `GPTBot`), `/llms.txt` & `/llms-full.txt`, **CSR/SPA invisibility detection**, E-E-A-T |
+| **SXO** | Search Experience Optimization | Human Visitors & Conversions | Search intent alignment, 5-second above-the-fold clarity, scannability, trust proof, outcome-driven CTAs |
+
+---
+
+## Key Capabilities
+
+- **Progressive Disclosure Architecture:** Minimal metadata overhead at startup; deep pillar playbooks and framework guides load only when needed.
+- **Zero-Dependency Deterministic Tooling:** 7 Python standard-library scripts measure real HTML, headers, bot rules, Core Web Vitals, and link graphs—eliminating LLM guesswork.
+- **3 Input Modes:** Works seamlessly on **Live URLs**, **Local Codebases** (Next.js App Router, Astro, static HTML, Markdown), and **Raw Content Drafts**.
+- **CI/CD Quality Gate:** Drop-in `ci_gate.py` script prevents accidental `noindex`, missing `<h1>`, oversized `<title>`, broken `JSON-LD`, or CSR-only shells from shipping to production.
+
+---
+
+## Quick Start (Installation)
+
+### Option 1: Project-Level Install (Recommended for Teams)
+
+Clone the repository and copy `axomai-search-optimizer` into your project's `.agents/skills/` directory so every contributor and AI agent in the repo gets it automatically.
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/Samarjitkashyp/axomai-search-optimizer.git
+New-Item -ItemType Directory -Force -Path ".agents/skills"
+Copy-Item -Recurse "axomai-search-optimizer/axomai-search-optimizer" ".agents/skills/"
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/Samarjitkashyp/axomai-search-optimizer.git
+mkdir -p .agents/skills
+cp -r axomai-search-optimizer/axomai-search-optimizer .agents/skills/
+```
+
+### Option 2: Global Install (Use Across All Projects)
+
+Copy the `axomai-search-optimizer/` skill folder into your global agent skills directory:
+- **Antigravity:** `~/.gemini/config/skills/axomai-search-optimizer`
+
+---
+
+## How It Works
+
+```text
+User Prompt (URL / Local Codebase / Draft)
+        │
+        ▼
+[1] SKILL.md Intent Router (Quick Fix vs. Full 5-Pillar Audit)
+        │
+        ├──► Mode A (Codebase) ──► Inspect routes/metadata + Framework Playbooks
+        ├──► Mode B (Live URL) ──► Run Python Scripts (HTML, Bots, Crawl, CWV)
+        └──► Mode C (Draft)    ──► Run content_scorer.py (AEO, GEO, AIO, SXO)
+        │
+        ▼
+[2] Load Relevant References (01-seo .. 05-sxo, nextjs/astro)
+        │
+        ▼
+[3] Deliver Scorecard (0-100) + Prioritized Fixes + Ready-to-Paste/Commit Code
+```
+
+---
+
+## Deterministic Audit Scripts
+
+All scripts require **Python 3.10+** and use **only the Python standard library** (no `pip install` required).
+
+| Script | Purpose | Example Command |
+| :--- | :--- | :--- |
+| `fetch_and_parse.py` | Extracts HTTP status, **CSR/SPA risk**, title, meta, canonical, OG tags, headings, image `alt`, links, `JSON-LD`, and word count | `python axomai-search-optimizer/scripts/fetch_and_parse.py https://example.com` |
+| `check_ai_bots.py` | Audits `robots.txt` for search + AI bots (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`), `sitemap.xml`, and `llms.txt` | `python axomai-search-optimizer/scripts/check_ai_bots.py https://example.com` |
+| `crawl_site.py` | Polite BFS site-wide crawler detecting **orphan pages**, **404s**, **duplicate titles/descriptions**, and **missing H1s** | `python axomai-search-optimizer/scripts/crawl_site.py https://example.com --max-pages 30` |
+| `pagespeed_check.py` | Fetches Core Web Vitals (`LCP`, `CLS`, `TBT`) & Lighthouse scores via Google PageSpeed API (optional `PSI_API_KEY` env var) | `python axomai-search-optimizer/scripts/pagespeed_check.py https://example.com --strategy mobile` |
+| `content_scorer.py` | Scores `.md`, `.txt`, or `.html` for readability, question headings, 40–60w answer blocks, tables, stats, and AI fluff | `python axomai-search-optimizer/scripts/content_scorer.py path/to/article.md` |
+| `generate_llms_full.py` | Compiles local `.md`/`.mdx`/`.txt` documentation into `/llms.txt` and `/llms-full.txt` | `python axomai-search-optimizer/scripts/generate_llms_full.py ./docs --base-url https://example.com` |
+| `ci_gate.py` | Fails CI builds on `noindex`, missing/multiple `<h1>`, `>65` char `<title>`, invalid `JSON-LD`, or CSR-only shells | `python axomai-search-optimizer/scripts/ci_gate.py ./dist` |
+
+---
+
+## CI/CD Integration (GitHub Actions)
+
+Add automated SEO & AI-readiness checks to every Pull Request:
+
+```yaml
+name: SEO & AI-Readiness Gate
+on: [pull_request]
+
+jobs:
+  seo-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Replace ./dist with your built HTML output directory
+      - run: python .agents/skills/axomai-search-optimizer/scripts/ci_gate.py ./dist
+```
+
+---
+
+## Example Prompts
+
+Once installed, trigger the skill naturally in your AI agent:
+
+- *"Run a full 5-pillar SEO, AEO, GEO, AIO, and SXO audit on `https://example.com`."*
+- *"Check if my `robots.txt` blocks `PerplexityBot` or `OAI-SearchBot`, and generate `/llms.txt` and `/llms-full.txt` from `./docs`."*
+- *"Audit my Next.js App Router project in this workspace and add connected `@graph` JSON-LD + `generateMetadata`."*
+- *"Rewrite this landing page copy so it wins Featured Snippets (AEO), gets cited by Perplexity (GEO), and improves above-the-fold conversion (SXO)."*
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── LICENSE
+├── .gitignore
+└── axomai-search-optimizer/
+    ├── SKILL.md                               # Main skill entrypoint & workflow router
+    ├── scripts/                               # 7 zero-dependency Python audit & build scripts
+    │   ├── fetch_and_parse.py
+    │   ├── check_ai_bots.py
+    │   ├── crawl_site.py
+    │   ├── pagespeed_check.py
+    │   ├── content_scorer.py
+    │   ├── generate_llms_full.py
+    │   └── ci_gate.py
+    ├── references/                            # Modular playbooks (loaded on demand)
+    │   ├── 01-seo-technical-onpage.md
+    │   ├── 02-aeo-answer-blocks.md
+    │   ├── 03-geo-llm-citations.md
+    │   ├── 04-aio-crawlers-eeat.md
+    │   ├── 05-sxo-ux-conversion.md
+    │   └── frameworks/
+    │       ├── nextjs-app-router.md
+    │       └── astro-static.md
+    ├── resources/                             # Production templates
+    │   ├── llms-txt-template.md
+    │   ├── jsonld-schemas.json
+    │   └── audit-report-template.md
+    └── examples/
+        └── sample-geo-rewrite.md
+```
+
+---
+
+## Contributing
+
+Contributions are welcome! To add a new framework playbook, audit check, or schema template:
+1. Fork the repository and create a feature branch.
+2. Keep Python scripts **standard-library only** so zero-dependency portability is preserved.
+3. Validate scripts with `python -m py_compile` before opening a Pull Request.
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
