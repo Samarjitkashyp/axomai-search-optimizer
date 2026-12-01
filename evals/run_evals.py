@@ -134,7 +134,21 @@ def main() -> int:
     lines = [json.loads(line) for line in mcp_proc.stdout.strip().splitlines()]
     assert len(lines[1]["result"]["tools"]) == 6, "Expected 6 MCP tools"
 
-    print("ALL 11 EVAL SUITES PASSED!")
+    # 12. schema_validator.py validates @graph JSON-LD on optimized-saas.html
+    sch = run_json("schema_validator.py", [str(FIXTURES / "optimized-saas.html")])
+    assert sch["all_valid_rich_results"] is True, "Expected valid rich results on optimized-saas.html"
+
+    # 13. decay_monitor.py runs cleanly
+    dec = run_json("decay_monitor.py", [str(FIXTURES / "ai-fluff-blog.md")])
+    assert dec["freshness_status"] == "needs_refresh", "Expected needs_refresh on blog without modified date"
+
+    # 14. Multilingual content_scorer.py --lang hi + axomai_cli.py --help
+    hi_res = run_json("content_scorer.py", [str(FIXTURES / "ai-fluff-blog.md"), "--lang", "hi"])
+    assert hi_res["lang"] == "hi", "Expected lang=hi"
+    cli_proc = subprocess.run([sys.executable, str(SCRIPTS / "axomai_cli.py"), "--help"], capture_output=True, text=True, check=False)
+    assert cli_proc.returncode == 0, "axomai_cli.py --help failed"
+
+    print("ALL 14 EVAL SUITES PASSED!")
     return 0
 
 

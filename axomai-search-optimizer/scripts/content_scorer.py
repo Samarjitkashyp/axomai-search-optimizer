@@ -14,19 +14,47 @@ import re
 import sys
 
 
-FLUFF_PHRASES = [
-    "in today's fast-paced world",
-    "in today's digital landscape",
-    "game-changer",
-    "game-changing",
-    "revolutionary",
-    "best-in-class",
-    "cutting-edge",
-    "leverage the power of",
-    "delve into",
-    "unlock the full potential",
-    "needless to say",
-]
+FLUFF_BY_LANG: dict[str, list[str]] = {
+    "en": [
+        "in today's fast-paced world",
+        "in today's digital landscape",
+        "game-changer",
+        "game-changing",
+        "revolutionary",
+        "best-in-class",
+        "cutting-edge",
+        "leverage the power of",
+        "delve into",
+        "unlock the full potential",
+        "needless to say",
+    ],
+    "hi": [
+        "aaj ke digital yug mein",
+        "aaj ke samay mein",
+        "sabse behtareen",
+        "ekdum game changer",
+        "bina kisi sandeh ke",
+    ],
+    "es": [
+        "en el mundo digital actual",
+        "revolucionario",
+        "de vanguardia",
+        "el mejor de su clase",
+        "desbloquear todo el potencial",
+    ],
+    "fr": [
+        "dans le monde numérique d'aujourd'hui",
+        "révolutionnaire",
+        "à la pointe de la technologie",
+        "libérer tout le potentiel",
+    ],
+    "de": [
+        "in der heutigen digitalen welt",
+        "revolutionär",
+        "bahnbrechend",
+        "das volle potenzial entfesseln",
+    ],
+}
 
 
 class _TextExtractor(HTMLParser):
@@ -58,7 +86,7 @@ def html_to_plain_lines(raw_html: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
-def analyze_markdown_or_text(content: str, is_html: bool) -> dict[str, object]:
+def analyze_markdown_or_text(content: str, is_html: bool, lang: str = "en") -> dict[str, object]:
     lines = html_to_plain_lines(content) if is_html else content.splitlines()
     plain_text = "\n".join(lines)
 
@@ -93,9 +121,11 @@ def analyze_markdown_or_text(content: str, is_html: bool) -> dict[str, object]:
 
     # Fluff detection (AIO)
     lower_text = plain_text.lower()
-    fluff_hits = [phrase for phrase in FLUFF_PHRASES if phrase in lower_text]
+    fluff_list = FLUFF_BY_LANG.get(lang.lower(), FLUFF_BY_LANG["en"])
+    fluff_hits = [phrase for phrase in fluff_list if phrase in lower_text]
 
     return {
+        "lang": lang.lower(),
         "word_count": len(words),
         "sentence_count": len(sentences),
         "avg_sentence_words": avg_sentence_len,
@@ -120,6 +150,7 @@ def analyze_markdown_or_text(content: str, is_html: bool) -> dict[str, object]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Score content for AEO, GEO, AIO, and SXO.")
     parser.add_argument("file", help="Path to a .md, .txt, or .html file")
+    parser.add_argument("--lang", default="en", choices=["en", "hi", "es", "fr", "de"], help="Content language")
     args = parser.parse_args()
 
     path = Path(args.file)
@@ -129,7 +160,7 @@ def main() -> int:
 
     content = path.read_text(encoding="utf-8", errors="replace")
     is_html = path.suffix.lower() in {".html", ".htm"}
-    report = analyze_markdown_or_text(content, is_html=is_html)
+    report = analyze_markdown_or_text(content, is_html=is_html, lang=args.lang)
     report["file"] = str(path)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0

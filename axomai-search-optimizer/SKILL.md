@@ -75,6 +75,10 @@ Never guess metadata, headings, or bot rules when you can measure them.
   13. Save audit history & generate interactive HTML report:
       `python scripts/report_history.py --target <URL> --seo <N> --aeo <N> --geo <N> --aio <N> --sxo <N>`
       `python scripts/generate_html_report.py --target <URL> --seo <N> --aeo <N> --geo <N> --aio <N> --sxo <N>`
+  14. Strict Schema.org Rich-Results property validation:
+      `python scripts/schema_validator.py <URL_OR_HTML_OR_JSON>`
+  15. Content decay (stale years, missing dates) & outbound link-rot check:
+      `python scripts/decay_monitor.py <URL_OR_FILE> --check-links`
 
 - **For Local Codebase (Mode A):**
   Search for layout/head metadata, `robots.txt`, `sitemap`, `llms.txt`, and

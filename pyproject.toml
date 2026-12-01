@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axomai-seo"
+version = "5.0.0"
+description = "5-pillar Search & AI Optimization toolkit (SEO, AEO, GEO, AIO, SXO) with zero external dependencies."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Samarjit Kashyap (AxomAI)"}
+]
+dependencies = []
+
+[project.scripts]
+axomai-seo = "axomai_cli:main"
+
+[tool.setuptools]
+py-modules = ["axomai_cli"]
+
+[tool.setuptools.package-dir]
+"" = "axomai-search-optimizer/scripts"
