@@ -66,6 +66,15 @@ Never guess metadata, headings, or bot rules when you can measure them.
      `python scripts/pseo_hreflang_audit.py <URL_OR_DIR>`
   9. Content readability, AEO answer blocks, GEO stats & fluff check:
      `python scripts/content_scorer.py <FILE>`
+  10. Desktop & Mobile above-the-fold SXO audit (optional Playwright screenshots):
+      `python scripts/visual_sxo.py <URL>`
+  11. Server log AI-bot crawl & 404 waste analysis:
+      `python scripts/log_analyzer.py <ACCESS_LOG>`
+  12. Topic cluster & missing pillar page analysis:
+      `python scripts/topic_cluster.py <DOCS_DIR_OR_CRAWL_JSON>`
+  13. Save audit history & generate interactive HTML report:
+      `python scripts/report_history.py --target <URL> --seo <N> --aeo <N> --geo <N> --aio <N> --sxo <N>`
+      `python scripts/generate_html_report.py --target <URL> --seo <N> --aeo <N> --geo <N> --aio <N> --sxo <N>`
 
 - **For Local Codebase (Mode A):**
   Search for layout/head metadata, `robots.txt`, `sitemap`, `llms.txt`, and

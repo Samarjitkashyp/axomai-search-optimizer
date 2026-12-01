@@ -1,0 +1,40 @@
+name: Weekly SEO & AI-Readiness Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  skill-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run AxomAI Search Optimizer Eval Suite
+        run: python evals/run_evals.py
+
+  # Example: Enable this job in your website/docs repo to auto-refresh llms.txt & open a PR
+  # auto-refresh-llms:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-python@v5
+  #       with:
+  #         python-version: "3.12"
+  #     - name: Regenerate llms.txt & llms-full.txt
+  #       run: |
+  #         python .agents/skills/axomai-search-optimizer/scripts/generate_llms_full.py ./docs \
+  #           --out-dir ./public --base-url https://example.com
+  #     - name: Open PR if llms files changed
+  #       uses: peter-evans/create-pull-request@v6
+  #       with:
+  #         title: "chore(aio): refresh llms.txt and llms-full.txt"
+  #         branch: "chore/refresh-llms-txt"
+  #         commit-message: "chore(aio): update llms.txt and llms-full.txt"

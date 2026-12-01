@@ -83,7 +83,58 @@ def main() -> int:
         assert (Path(tmp) / "llms.txt").exists(), "llms.txt not created"
         assert (Path(tmp) / "llms-full.txt").exists(), "llms-full.txt not created"
 
-    print("ALL 6 EVAL SUITES PASSED!")
+    # 7. log_analyzer.py detects bots and 404 waste
+    logs = run_json("log_analyzer.py", [str(FIXTURES / "sample-access.log")])
+    assert logs["total_bot_hits"] == 4, "Expected 4 bot hits in sample-access.log"
+    assert logs["crawl_budget_waste_paths"][0][0] == "/old-docs", "Expected /old-docs in waste paths"
+
+    # 8. topic_cluster.py clusters fixtures
+    clusters = run_json("topic_cluster.py", [str(FIXTURES)])
+    assert clusters["total_pages"] >= 2, "Expected >=2 pages clustered"
+
+    # 9. visual_sxo.py runs static check cleanly
+    sxo = run_json("visual_sxo.py", [str(FIXTURES / "optimized-saas.html")])
+    assert sxo["static_sxo"]["has_mobile_viewport_meta"] is True, "Expected mobile viewport meta"
+
+    # 10. report_history.py + generate_html_report.py
+    with tempfile.TemporaryDirectory() as tmp:
+        hist_file = str(Path(tmp) / "history.json")
+        r1 = run_json(
+            "report_history.py",
+            ["--history-file", hist_file, "--target", "https://example.com", "--seo", "80", "--aeo", "70", "--geo", "65", "--aio", "85", "--sxo", "75"],
+        )
+        assert r1["deltas_vs_previous"] == "first_snapshot"
+        r2 = run_json(
+            "report_history.py",
+            ["--history-file", hist_file, "--target", "https://example.com", "--seo", "90", "--aeo", "80", "--geo", "75", "--aio", "85", "--sxo", "80"],
+        )
+        assert r2["deltas_vs_previous"]["seo"] == 10
+
+        html_out = Path(tmp) / "report.html"
+        rep = run_json(
+            "generate_html_report.py",
+            ["--target", "https://example.com", "--seo", "90", "--aeo", "80", "--geo", "75", "--aio", "85", "--sxo", "80", "--out", str(html_out)],
+        )
+        assert Path(rep["report_path"]).exists(), "HTML report not created"
+
+    # 11. MCP server initialize + tools/list handshake
+    mcp_path = ROOT / "axomai-search-optimizer" / "mcp" / "axomai_mcp.py"
+    mcp_input = (
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}) + "\n"
+        + json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}) + "\n"
+    )
+    mcp_proc = subprocess.run(
+        [sys.executable, str(mcp_path)],
+        input=mcp_input,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert mcp_proc.returncode == 0, f"MCP server failed: {mcp_proc.stderr}"
+    lines = [json.loads(line) for line in mcp_proc.stdout.strip().splitlines()]
+    assert len(lines[1]["result"]["tools"]) == 6, "Expected 6 MCP tools"
+
+    print("ALL 11 EVAL SUITES PASSED!")
     return 0
 
 

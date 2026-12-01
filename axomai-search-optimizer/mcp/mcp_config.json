@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "axomai-search-optimizer": {
+      "command": "python",
+      "args": [
+        ".agents/skills/axomai-search-optimizer/mcp/axomai_mcp.py"
+      ]
+    }
+  }
+}

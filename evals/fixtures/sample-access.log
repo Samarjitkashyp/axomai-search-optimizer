@@ -1,0 +1,4 @@
+66.249.66.1 - - [01/Dec/2026:10:00:01 +0000] "GET /pricing HTTP/1.1" 200 4512 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+20.171.207.10 - - [01/Dec/2026:10:01:12 +0000] "GET /llms.txt HTTP/1.1" 200 1024 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+18.97.14.22 - - [01/Dec/2026:10:02:45 +0000] "GET /old-docs HTTP/1.1" 404 512 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
+52.230.10.5 - - [01/Dec/2026:10:03:00 +0000] "GET /blog/aeo-guide HTTP/1.1" 200 8192 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot"

@@ -118,6 +118,28 @@ All scripts require **Python 3.10+** and use **only the Python standard library*
 | `geo_probe.py` | Probes Perplexity, Gemini Search, & OpenAI Search for live brand citations & share-of-voice (supports dry-run) | `python axomai-search-optimizer/scripts/geo_probe.py --domain example.com --prompts "best analytics tool"` |
 | `render_diff.py` | Compares Raw HTTP HTML vs. JS-Rendered DOM (Playwright/Chrome/Edge) to measure AI-crawler invisibility % | `python axomai-search-optimizer/scripts/render_diff.py https://example.com` |
 | `pseo_hreflang_audit.py` | Validates `hreflang` / `x-default` tags and detects pSEO duplicate boilerplate (>75% similarity) | `python axomai-search-optimizer/scripts/pseo_hreflang_audit.py ./dist` |
+| `log_analyzer.py` | Parses Nginx/Apache/JSONL access logs for AI & search bot hits and 404/5xx crawl-budget waste | `python axomai-search-optimizer/scripts/log_analyzer.py ./access.log` |
+| `topic_cluster.py` | Groups pages/docs into topic hubs and flags missing pillar pages | `python axomai-search-optimizer/scripts/topic_cluster.py ./docs` |
+| `visual_sxo.py` | Audits Desktop (1440×900) & Mobile (390×844) above-the-fold CTAs, overflow, and screenshots | `python axomai-search-optimizer/scripts/visual_sxo.py https://example.com` |
+| `report_history.py` | Tracks 5-pillar score & citation-rate deltas over time in `.axomai-history.json` | `python axomai-search-optimizer/scripts/report_history.py --target https://example.com --seo 90 --aeo 80 --geo 75 --aio 85 --sxo 80` |
+| `generate_html_report.py` | Generates a self-contained interactive HTML audit dashboard (`axomai-report.html`) | `python axomai-search-optimizer/scripts/generate_html_report.py --target https://example.com --seo 90 --aeo 80 --geo 75 --aio 85 --sxo 80` |
+
+---
+
+## MCP Server Mode (Optional)
+
+Run AxomAI Search Optimizer as a native stdio **MCP Server** (`audit_url`, `check_ai_bots`, `crawl_site`, `competitor_gap`, `probe_geo`, `analyze_logs`):
+
+```json
+{
+  "mcpServers": {
+    "axomai-search-optimizer": {
+      "command": "python",
+      "args": [".agents/skills/axomai-search-optimizer/mcp/axomai_mcp.py"]
+    }
+  }
+}
+```
 
 ---
 
@@ -166,11 +188,16 @@ Once installed, trigger the skill naturally in your AI agent:
 ├── evals/                                     # Automated benchmark & regression suite
 │   ├── run_evals.py
 │   └── fixtures/
+├── .github/workflows/
+│   └── weekly-seo-geo-audit.yml               # Weekly evals & optional llms.txt Auto-PR
 └── axomai-search-optimizer/
     ├── SKILL.md                               # Main skill entrypoint & workflow router
     ├── .claude-plugin/plugin.json             # Plugin manifest for bundle installation
+    ├── mcp/                                   # Zero-dependency stdio MCP server
+    │   ├── axomai_mcp.py
+    │   └── mcp_config.json
     ├── rules/search-ai-standards.md           # Optional auto-applied search/AI rule
-    ├── scripts/                               # 11 zero-dependency Python audit & build scripts
+    ├── scripts/                               # 16 zero-dependency Python audit & build scripts
     │   ├── fetch_and_parse.py
     │   ├── check_ai_bots.py
     │   ├── crawl_site.py
@@ -181,7 +208,12 @@ Once installed, trigger the skill naturally in your AI agent:
     │   ├── competitor_gap.py
     │   ├── geo_probe.py
     │   ├── render_diff.py
-    │   └── pseo_hreflang_audit.py
+    │   ├── pseo_hreflang_audit.py
+    │   ├── log_analyzer.py
+    │   ├── topic_cluster.py
+    │   ├── visual_sxo.py
+    │   ├── report_history.py
+    │   └── generate_html_report.py
     ├── references/                            # Modular playbooks (loaded on demand)
     │   ├── 01-seo-technical-onpage.md
     │   ├── 02-aeo-answer-blocks.md
